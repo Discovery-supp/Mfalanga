@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+  CRÉER UN COMPTE ADMIN - INSTRUCTIONS SIMPLES
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 1 : Créer l'utilisateur dans Supabase Auth
+─────────────────────────────────────────────────
+1. Ouvrez Supabase Dashboard → Authentication → Users
+2. Cliquez sur "Add user" → "Create new user"
+3. Entrez :
+   • Email : admin@mfalanga.com
+   • Password : Admin123!@#
+4. Cliquez sur "Create user"
+5. COPIEZ L'ID de l'utilisateur (UUID)
+
+ÉTAPE 2 : Créer le Super Admin
+───────────────────────────────
+1. Ouvrez Supabase Dashboard → SQL Editor
+2. Créez une nouvelle query
+3. Copiez et exécutez cette commande :
+
+   SELECT create_super_admin(
+     'VOTRE-USER-ID'::uuid,
+     'admin@mfalanga.com',
+     'Administrateur Principal'
+   );
+
+   ⚠️ Remplacez 'VOTRE-USER-ID' par l'ID copié à l'étape 1
+
+ÉTAPE 3 : Se connecter
+───────────────────────
+1. Retournez dans l'application
+2. Connectez-vous avec :
+   • Email : admin@mfalanga.com
+   • Password : Admin123!@#
+3. Le bouton "Admin" apparaîtra dans le header
+4. Cliquez dessus ou allez à /admin
+
+═══════════════════════════════════════════════════════════════
+  IDENTIFIANTS PAR DÉFAUT
+═══════════════════════════════════════════════════════════════
+
+Email    : admin@mfalanga.com
+Password : Admin123!@#
+
+⚠️ Changez le mot de passe après la première connexion !
+
+═══════════════════════════════════════════════════════════════
+  VÉRIFICATION
+═══════════════════════════════════════════════════════════════
+
+Pour vérifier que le compte admin existe :
+
+SELECT * FROM admin_users WHERE email = 'admin@mfalanga.com';
+
+═══════════════════════════════════════════════════════════════
+
